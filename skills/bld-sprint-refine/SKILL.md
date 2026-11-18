@@ -60,6 +60,29 @@ phases is necessary, not sufficient. On every screen:
 4. **Page overrides:** if the screen deviates, persist `design-system/pages/<page>.md`.
 5. Run the **pre-delivery checklist** (contrast, touch targets, reduced-motion, 375px).
 
+## Phase 1b — unslop (strip the AI tells)
+
+**Invoke `unslop`** on the screen, after ui-ux-pro-max and before the feel passes, so
+emil-design-eng and impeccable build on a clean base instead of polishing a glow.
+Run its audit against its `references/signs.md`, then its passes. It decides how much
+to change on its own (heavy slop, light slop, none); a screen with no slop is a valid
+result, and the checklist says so.
+
+Its rules are strict and mostly right, but this skill was here first. **Where they
+disagree, this file and the project win:**
+
+| unslop says | Here instead | Why |
+|---|---|---|
+| Weights 400–600 only, no italic for emphasis | The **bold bar** above keeps 700 for the one focal thing and faded italic for the secondary | "Everything looks way too plain" was the verdict on a quiet pass (2026-10-18) |
+| Sentence case everywhere | The project's own text-case rule (its `CLAUDE.md` or `MASTER.md`) | A house rule the user set beats a skill's default |
+| At most one entrance on load | Purposeful motion per the bold bar; review-animations in Phase 4 decides what stays | Motion is part of the build here, not a garnish |
+| Write a fresh five-line direction, then stop and wait | Derive the direction **from `design-system/MASTER.md`**. Stop and ask only if unslop wants to move off it (new palette, new type) | The direction was agreed when `MASTER.md` was written; re-deciding it per screen thrashes |
+| Fall back to lucide icons | The icon set the project already ships | Never a second set |
+| Generate a hero image | Only if image generation is allowed on this machine; otherwise it writes the prompt and leaves a sized slot, which it already knows how to do | — |
+
+Skip its **story video** unless the user asks for one. Keep its credit line
+(CC BY 4.0) wherever its rules are quoted.
+
 ## Phase 2 — emil-design-eng (make it FEEL right)
 
 6. **Invoke `emil-design-eng`** and apply it — component details, sensible defaults,
@@ -105,6 +128,7 @@ Fill this in for the screen, with a concrete one-liner of what each pass changed
 ```
 Screen: <name>
 - [ ] ui-ux-pro-max   — <what the UX/stack/dials pass changed>
+- [ ] unslop          — <slop level found, tells removed, or "no slop: <refinements offered>">
 - [ ] emil-design-eng — <micro-interactions / feel changes applied>
 - [ ] apple-design    — <gesture/material changes, or "skipped: no gestures or glass">
 - [ ] impeccable      — <audit/critique findings applied>
