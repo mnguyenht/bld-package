@@ -294,6 +294,7 @@ every one is worth a look on its own terms. (This table is shown during `/bld-se
 | a11y-audit | WCAG 2.2 A and AA scan, fix, verify. | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) |
 | framer-motion | Disney's 12 animation principles in Framer Motion. | [dylantarre/animation-principles](https://github.com/dylantarre/animation-principles) |
 | webapp-testing | Drives a local app with Playwright. | [anthropics/skills](https://github.com/anthropics/skills) |
+| unslop | Damir Sokolovsky's pass that strips the AI-generated look from a screen. Phase 1b of `/bld-sprint-refine`. | [heydamir/unslop](https://github.com/heydamir/unslop) |
 | privacy-policy, terms-of-service | The privacy policy and terms structure inside `/bld-util-legal-policies`. Adapted into that skill, not installed. | [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) |
 | ECC checklists | Parts of the security checklists behind `/bld-optimize-security`. Vendored into the skill rather than installed separately, under MIT, with the source commit pinned in `references/ecc/SOURCES.md`. | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | Elephant-Goldfish Model | The fresh-eyes review step in `/bld-sprint-planning`: one reviewer with no context reads the plan before anything gets built. Adapted into that skill, not installed. | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) |

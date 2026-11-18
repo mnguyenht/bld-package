@@ -339,7 +339,7 @@ not just a category.
 
 | Tool | What you get |
 |---|---|
-| **Core skills** (10) | Design taste from a working design engineer, animation craft, Apple-style gesture physics, marketing copy, and WCAG accessibility audits. **8 are markdown and can only suggest. Two ship scripts that execute:** `a11y-audit` and `webapp-testing`, the latter driving a real browser through Playwright. |
+| **Core skills** (11) | Design taste from a working design engineer, animation craft, Apple-style gesture physics, a pass that strips the AI-generated look, marketing copy, and WCAG accessibility audits. **8 are markdown and can only suggest. Three ship scripts that execute:** `a11y-audit`; `webapp-testing`, which drives a real browser through Playwright; and `unslop`, whose two Node scripts run only when asked to save a live page or render a before-and-after video. |
 | **Plugins** (3) | **ponytail** stops Claude over-building things you did not ask for. **ui-ux-pro-max** is the design engine `/bld-sprint-init` uses for palettes and type. Those two run code, and ui-ux-pro-max also ships image generation, which BLD's hook blocks by default. **claude-code-setup** is Anthropic's official setup advisor: it reads a repo and suggests hooks, agents and skills. Markdown, so it can only suggest. |
 | **React tools** (2 CLIs) | react-doctor and react-scan find real bugs, hook misuse, and needless re-renders. They power `/bld-optimize-react`. Adds two commands you can run from anywhere. |
 | **Token monitor** | `/bld-runtime-tokens` shows how much Claude usage is left before a long session. Needs `uv` or `pipx`, one more installer. |
@@ -410,7 +410,8 @@ npx -y skills add vercel-labs/skills --skill find-skills          -g -a claude-c
 npx -y skills add coreyhaines31/marketingskills --skill copywriting -g -a claude-code --copy -y
 npx -y skills add alirezarezvani/claude-skills@a11y-audit         -g -a claude-code --copy -y
 npx -y skills add dylantarre/animation-principles --skill framer-motion -g -a claude-code --copy -y
-npx -y skills add anthropics/skills@webapp-testing                -g -a claude-code --copy -y```
+npx -y skills add anthropics/skills@webapp-testing                -g -a claude-code --copy -y
+npx -y skills add heydamir/unslop                                 -g -a claude-code --copy -y```
 
 Flags that matter:
 
@@ -606,7 +607,7 @@ machine-wide and has no per-project form:
 | Group | Where it actually goes |
 |---|---|
 | BLD skills + `bld-executor` | the project, if scoped |
-| Core skills (10) | global - `npx skills add` is run with `-g` |
+| Core skills (11) | global - `npx skills add` is run with `-g` |
 | Plugins (3) | global - Claude Code installs plugins per machine |
 | React tools | global - `npm install -g` |
 | gstack, impeccable | global - both clone into `~/.claude/skills/` |
