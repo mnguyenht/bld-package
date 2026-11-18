@@ -62,6 +62,10 @@ phases is necessary, not sufficient. On every screen:
 
 ## Phase 1b — unslop (strip the AI tells)
 
+*unslop is by Damir Sokolovsky ([heydamir/unslop](https://github.com/heydamir/unslop)),
+licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The table below
+summarises a few of its rules in our own words and changes how they apply here.*
+
 **Invoke `unslop`** on the screen, after ui-ux-pro-max and before the feel passes, so
 emil-design-eng and impeccable build on a clean base instead of polishing a glow.
 Run its audit against its `references/signs.md`, then its passes. It decides how much
