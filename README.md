@@ -296,6 +296,7 @@ every one is worth a look on its own terms. (This table is shown during `/bld-se
 | webapp-testing | Drives a local app with Playwright. | [anthropics/skills](https://github.com/anthropics/skills) |
 | privacy-policy, terms-of-service | The privacy policy and terms structure inside `/bld-util-legal-policies`. Adapted into that skill, not installed. | [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) |
 | ECC checklists | Parts of the security checklists behind `/bld-optimize-security`. Vendored into the skill rather than installed separately, under MIT, with the source commit pinned in `references/ecc/SOURCES.md`. | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
+| Elephant-Goldfish Model | The fresh-eyes review step in `/bld-sprint-planning`: one reviewer with no context reads the plan before anything gets built. Adapted into that skill, not installed. | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) |
 | agent-skills | The practices behind the "Test-first" rules in `templates/CLAUDE.global.md` and the docs-first section of `/bld-sprint-init`. Adapted into those files, not installed. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
 
 ### -CLI tools

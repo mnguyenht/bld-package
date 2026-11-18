@@ -240,6 +240,54 @@ and neither replaces the other**: `planning.md` answers *what is the plan*,
 Under ~30 lines, written by `/bld-sprint-init` at scaffold time. If the app already
 exists, update its **Status** line here instead.
 
+## Phase 5b — one fresh-eyes review
+
+The session that wrote the plan is the worst reader of it. It knows what every
+vague line *meant*, so it reads the meaning instead of the words and walks past
+the gap. A reader with none of that context trips over it at once.
+
+So once `PRODUCT.md` and `planning.md` are on disk, spawn **one** subagent
+(`Agent`, general-purpose) that has seen none of this conversation. Give it the
+two file paths and this prompt, nothing more — no summary of the chat, since a
+summary hands it the very context it is there to lack:
+
+```text
+You are reviewing a product plan with no other context. Read only these two
+files: <app>/PRODUCT.md and <app>/planning.md. Do not open any other file and do
+not edit anything.
+
+List, most serious first, at most 10 findings of these kinds:
+- Two statements that contradict each other.
+- A v1 item that does not serve the one job the plan names, or a deferred item
+  that v1 cannot work without.
+- An assumption the plan relies on but never states.
+- A number, price, claim or user count that is not marked [NEEDS INPUT] and has
+  no source given.
+- Anything a stranger could not build from because it is too vague to act on.
+
+For each: quote the line, say what is wrong in one sentence, and say what would
+settle it. If the plan is sound, say so in one line. Do not pad the list.
+```
+
+Then triage it yourself; the reviewer's list is a set of hypotheses, not edits:
+
+| Finding | Do |
+|---|---|
+| A contradiction, or a slip you can settle from what the user already said | Fix it in the file |
+| Needs a decision only the user can make | Add it to `## Open questions / [NEEDS INPUT]`, so Phase 6 surfaces it |
+| Wrong, because the reviewer lacked context it was never meant to have | Drop it, silently |
+
+**One reviewer, one pass, never a panel.** A reviewer per persona or a second
+round multiplies cost (each agent re-reads from scratch and bills the same
+account) for findings that mostly overlap. If the single pass turns up something
+large enough to change the v1 line, that goes to the user, not to another review.
+
+Skip it for a plan that wrote no files (a two-line change never got here anyway).
+
+*Adapted from the Elephant-Goldfish Model (`google/elephant-goldfish-model`,
+Apache-2.0): design with full context, review with none. Its own review runs
+several reviewer personas across stages; this keeps the idea and drops the fan-out.*
+
 ## Phase 6 — hand off
 
 Close with:
