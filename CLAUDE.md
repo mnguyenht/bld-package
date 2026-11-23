@@ -36,6 +36,22 @@ Before any commit:
 grep -rniE '<your-name>|<your-handle>|<your-email>|C:.Users|/home/[a-z]' . --include=*.md --include=*.py --include=*.mjs
 ```
 
+## Package names in skills are an attack surface
+
+**Every package name written into a skill gets installed on someone else's machine
+by an agent that trusts it.** That is the slopsquatting vector: attackers register
+names LLMs hallucinate and wait. The best-documented case, `react-codeshift`
+(Jan 2026), spread *through AI-written agent skills*, which is what this repo is.
+
+- **Never add an install command whose name came from a model's memory.** Copy it
+  from the tool's official docs or repo, and check it before committing:
+  `npm view <pkg> name repository time.created` or `https://pypi.org/pypi/<pkg>/json`.
+  The repo link must be the project the skill means.
+- **Red flags, don't ship:** a recently created package, low downloads, no or
+  mismatched repo link, a name blending two real packages.
+- **A skill that tells the user's agent to install something should tell it to
+  verify the name too**, not just run the command.
+
 ## Where things live
 
 | Path | Holds |
